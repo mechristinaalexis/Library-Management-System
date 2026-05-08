@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AdminHub</title>
+    <!-- Boxicons -->
+    <link
+      href="https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+   
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+  </head>
+  <body>
+    <!-- SIDEBAR -->
+    <section id="sidebar">
+      <a href="index3.html" class="brand">
+        <img src="/img/book-logo.png" class="book-logo" alt="">
+        <span class="text">LMS</span>
+      </a>
+      <ul class="side-menu top">
+        <li class="active">
+          <a href="#" data-target="dashboard">
+            <i class="bx bxs-dashboard" id="icn1"></i>
+            <span class="text">Dashboard</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" data-target="bookStock">
+            <!-- <i class="bx bxs-shopping-bag-alt"></i> -->
+            <i class="fa-solid fa-book" id="icn"></i>
+            <span class="text">Book Stock</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" data-target="searchBook">
+            <!-- <i class="bx bxs-shopping-bag-alt"></i> -->
+            <i class="fa-solid fa-magnifying-glass" id="icn"></i>
+            <span class="text">Search Book</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" data-target="issueBook">
+            <i class="fa-regular fa-address-book" id="icn"></i>
+            <span class="text">Issue Book</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" data-target="addMember">
+            <i class="fa-solid fa-user" id="icn"></i>
+            <span class="text">Member Records</span>
+          </a>
+        </li>
+      </ul>
+
+      <!-- style="margin-top: 400px" -->
+      <ul class="side-menu bottom" style="margin-top: 350px">  
+        <!-- <li>
+          <a href="#">
+            <i class="bx bxs-cog"></i>
+            <span class="text">Settings</span>
+          </a>
+        </li> -->
+        <li>
+          <a href="lms-landingpg/index.html" class="logout">
+            <span class="text">Logout</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+    <!-- SIDEBAR -->
+
+    <!-- CONTENT -->
+    <section id="content">
+      <!-- NAVBAR -->
+      <nav>
+        <i class="bx bx-menu" style="font-size: 30px;"></i>
+
+        <div class="notify-div">
+          <a href="#" class="notification">
+            <i class="bx bxs-bell"></i>
+            <span class="num">8</span>
+          </a>
+          <a href="#" class="profile">
+            <img src="img/profile1.jpg" />
+          </a>
+        </div>
+      </nav>
+      <!-- NAVBAR -->
+
+      <!-- MAIN -->
+      <main id="dashboard" class="activeContent">
+        <div class="head-title">
+          <div class="left">
+            <h1>Dashboard</h1>
+            <ul class="breadcrumb">
+              <li>
+                <a href="#">Dashboard</a>
+              </li>
+              <li><i class="bx bx-chevron-right"></i></li>
+              <li>
+                <a class="active" href="#">Home</a>
+              </li>
+            </ul>
+          </div>
+          <a href="#" class="btn-download" id="downloadBtn">
+            <i class="bx bxs-cloud-download"></i>
+            <span class="text">Download PDF</span>
+          </a>
+        </div>
+
+        <ul class="box-info">
+          <li>
+            <div class="card">
+              <div class="icon">👤</div>
+              <div class="text">
+                <h3>98</h3>
+                <p>Students</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="card">
+              <div class="icon">📘</div>
+              <div class="text">
+                <h3>1072</h3>
+                <p>Books</p>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="card">
+              <div class="icon">🔄</div>
+              <div class="text">
+                <h3>2893</h3>
+                <p>Records</p>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="main-content">
+      
+          <div class="charts">
+            <div class="chart">
+              <canvas id="issuanceChart"></canvas>
+            </div>
+            <div class="chart">
+              <canvas id="issueBooksChart"></canvas>
+            </div>
+          </div>
+        </div>
+        
+      </main>
+
+      <main id="bookStock" class="hidden">
+        <!-- <h1>add books</h1> -->
+        <div class="head-title fixed">
+          <div class="left">
+            <h1>Book Stock</h1>
+            <ul class="breadcrumb">
+              <li>
+                <a href="#">Book Stock</a>
+              </li>
+               <li>
+                <i class="bx bx-chevron-right"></i>
+              </li> 
+              <li>
+                <a class="active" href="#">Home</a>
+              </li>
+            </ul>
+          </div>
+          <div></div>
+          <a href="#" class="btn-download" id="addBookBtn">
+            <i class="fa-solid fa-plus"></i>
+            <span class="text">Add Book</span>
+          </a>
+        </div>
+
+      
+        <div class="bookstock-content">
+          <div class="book-card">
+            <div class="book-img">
+              <img id="book-img">
+            </div>
+            <div class="book-infos">
+              <div class="book-info" id="title">Atomic Habits</div>
+              <div class="book-info">author -- <span id="autor"> James Clear</span></div>
+              <div class="book-info" id="genre">self help book</div>
+              <div class="book-info" id="book-details">
+                <div class="b">Rack number  <span id="rack-no">- 1</span></div>
+                <div class="b">Date <span id="dop">12-10-1014</span></div>
+              </div> 
+            </div>
+            <div id="book-id">124324</div>
+            <div id="bottom">
+              <label>
+                <p>Book Available </p>
+                <input type="checkbox" name="subscribe" value="newsletter" checked>
+              </label>
+              <div>
+                <button id="deleteBook">Delete</button>
+              </div>
+            </div>
+          </div>
+          <!-- <div class="book-card">
+            <div class="book-img">
+              <img id="book-img">
+            </div>
+            <div class="book-infos">
+              <div class="book-info" id="title">Atomic Habits</div>
+              <div class="book-info">author -- <span id="autor"> James Clear</span></div>
+              <div class="book-info" id="genre">self help book</div>
+              <div class="book-info" id="book-details">
+                <div class="b">Rack number  <span id="rack-no">- 1</span></div>
+                <div class="b">Date <span id="dop">12-10-1014</span></div>
+              </div> 
+            </div>
+            <div id="book-id">124324</div>
+            <div id="bottom">
+              <label>
+                <p>Book Available </p>
+                <input type="checkbox" name="subscribe" value="newsletter" checked>
+              </label>
+              <div>
+                <button id="deleteBook">Delete</button>
+              </div>
+            </div>
+          </div>
+          <div class="book-card">
+            <div class="book-img">
+              <img id="book-img">
+            </div>
+            <div class="book-infos">
+              <div class="book-info" id="title">Atomic Habits</div>
+              <div class="book-info">author -- <span id="autor"> James Clear</span></div>
+              <div class="book-info" id="genre">self help book</div>
+              <div class="book-info" id="book-details">
+                <div class="b">Rack number  <span id="rack-no">- 1</span></div>
+                <div class="b">Date <span id="dop">12-10-1014</span></div>
+              </div> 
+            </div>
+            <div id="book-id">124324</div>
+            <div id="bottom">
+              <label>
+                <p>Book Available </p>
+                <input type="checkbox" name="subscribe" value="newsletter" checked>
+              </label>
+              <div>
+                <button id="deleteBook">Delete</button>
+              </div>
+            </div>
+          </div>
+          <div class="book-card">
+            <div class="book-img">
+              <img id="book-img">
+            </div>
+            <div class="book-infos">
+              <div class="book-info" id="title">Atomic Habits</div>
+              <div class="book-info">author -- <span id="autor"> James Clear</span></div>
+              <div class="book-info" id="genre">self help book</div>
+              <div class="book-info" id="book-details">
+                <div class="b">Rack number  <span id="rack-no">- 1</span></div>
+                <div class="b">Date <span id="dop">12-10-1014</span></div>
+              </div> 
+            </div>
+            <div id="book-id">124324</div>
+            <div id="bottom">
+              <label>
+                <p>Book Available </p>
+                <input type="checkbox" name="subscribe" value="newsletter" checked>
+              </label>
+              <div>
+                <button id="deleteBook">Delete</button>
+              </div>
+            </div>
+          </div>
+          <div class="book-card"></div>
+          <div class="book-card"></div> -->
+        </div>
+
+        
+      </main>
+
+      <main id="issueBook" class="hidden">
+        <div class="head-title fixed">
+          <div class="left">
+            <h1>Issue Book</h1>
+            <ul class="breadcrumb">
+              <li>
+                <a href="#">Issue Book</a>
+              </li>
+              <li><i class="bx bx-chevron-right"></i></li>
+              <li>
+                <a class="active" href="#">Home</a>
+              </li>
+            </ul>
+          </div>
+          <div></div>
+          <a href="#" class="btn-download" id="issueBookBtn">
+            <i class="fa-regular fa-address-book" id="icn"></i>
+            <span class="text">Issue Book</span>
+          </a>
+        </div>
+
+        <div id="issueTable">
+          <table class="list">
+            <thead>
+              <tr>
+                <th>Student Name</th>
+                <th>Book Title</th>
+                <th>Book ID</th>
+                <th>Contact Number</th>
+                <th>Issue Date</th>
+                <th>Return Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+      </main>
+
+
+      <main id="addMember" class="hidden">
+        <div class="head-title fixed">
+          <div class="left">
+            <h1>Member Records</h1>
+            <ul class="breadcrumb">
+              <li>
+                <a href="#">Book Stock</a>
+              </li>
+              <li><i class="bx bx-chevron-right"></i></li>
+              <li>
+                <a class="active" href="#">Home</a>
+              </li>
+            </ul>
+          </div>
+          <div></div>
+          <a href="#" class="btn-download" id="addMemberBtn">
+            <!-- <i class="bx bxs-cloud-download"></i> -->
+            <i class="fa-solid fa-user-plus"></i>
+            <span class="text">Add Member</span>
+          </a>
+        </div>
+
+        <div class="memberRecords-container">
+          <div class="cell">
+            <div id="memberProfile">
+              <img src="img/profile1.jpg" alt="">
+              <div id="memberDetails">
+                <p><span>Name : </span>Christina</p>
+                <p><span>Id : </span>12132</p>
+              </div>
+            </div>
+            <div class="other-mem-details">
+              <div class="other-details">
+                <div>
+                  <i class="fa-solid fa-phone"></i>
+                  <span>+91 123123122</span>
+                </div>
+                <div>
+                  <i class="fa-solid fa-envelope"></i>
+                  <span>mail@gamil.com</span>
+                </div>
+                <div>
+                  <i class="fa-solid fa-location-dot"></i>
+                  <span>address spam</span>
+                </div>
+              </div>
+              <div></div>
+            </div>
+            
+          </div>
+          <div class="cell">2</div>
+          <div class="cell">3</div>
+          <div class="cell">4</div>
+          <div class="cell">5</div>
+          <div class="cell">6</div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+          <div class="cell"></div>
+
+        </div>
+
+      </main>
+
+      <main id="searchBook" class="hidden">
+        <div class="search-head-title">
+          <div class="left">
+            <h1>Search Book</h1>
+            <ul class="breadcrumb">
+              <li>
+                <a href="#">Search Book</a>
+              </li>
+              <li><i class="bx bx-chevron-right"></i></li>
+              <li>
+                <a class="active" href="#">Home</a>
+              </li>
+            </ul>
+          </div>
+          <!-- search -->
+          <form>
+            <div class="search">
+              <input class="search-input" type="search" placeholder="search book">
+              <i class="fa-solid fa-magnifying-glass" id="search"></i>
+            </div>
+          </form>
+        </div>
+
+
+        <div class="search-container">
+
+        </div>
+
+      </main>
+
+      <!-- MAIN -->
+    </section>
+    <!-- CONTENT -->
+
+    <div class="popup-addbook">
+      <div class="form-container">
+        <form id="book-form">
+          <div class="form-group">
+            <label for="book-title">Book Title:</label>
+            <input type="text" id="book-title" name="bookTitle" placeholder="Book title" required />
+          </div>
+       
+          <div class="form-group">
+            <label for="author">Author:</label>
+            <input type="text" id="author" name="author" placeholder="Author" required />
+          </div>
+       
+          <div class="form-group">
+            <label for="genre">Genre:</label>
+            <input type="text" id="genre" name="genre" placeholder="Genre" required />
+          </div>
+       
+          <div class="form-group">
+            <label for="book-id">Book ID:</label>
+            <input type="number" id="book-id" name="bookId" placeholder="Book ID" required />
+          </div>
+       
+     
+          <div class="form-group rack-group">
+            <input type="number" id="rack-number1" name="rackNumber1" placeholder="Rack number" />
+            <input type="date" id="yearOfPub" name="yearOfPur" placeholder="Year of publication" />
+          </div>
+
+          <div class="errer-msg"></div>
+          <br>
+          <button type="submit" class="add-book-btn">Add book</button>
+          
+        </form>
+      </div>
+    </div>
+
+    <div class="popup-issuebook">
+      <div class="form-container">
+        <form id="issue-form">
+          <div class="form-group">
+            <label for="book-title">Name:</label>
+            <input type="text" id="studentName" name="studentName" placeholder="Name" required />
+          </div>
+       
+          <div class="form-group">
+            <label for="author">Book Title</label>
+            <input type="text" id="issueBookTitle" name="issueBookTitle" placeholder="issue book title" required />
+          </div>
+       
+          <div class="form-group">
+            <label for="bookId">Book ID :</label>
+            <input type="number" id="bookId" name="bookId" placeholder="Book ID" required />
+          </div>
+
+          <div class="form-group">
+            <label for="contactnumber">Contact number :</label>
+            <input type="number" id="contactnumber" name="contactnumber" placeholder="contact number" required />
+          </div>
+       
+     
+          <div class="form-group">
+            <label for="issueDate">Issue date :</label>
+            <input type="date" id="issueDate" name="issueDate" placeholder="Issue date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="returnDate">Return date :</label>
+            <input type="date" id="returnDate" name="returnDate" placeholder="Return date"/>
+          </div>
+
+          <br>
+          <button type="submit" class="submit-book-btn">Issue book</button>
+        </form>
+      </div>
+    </div>
+
+
+
+    <script src="index.js" defer></script>
+
+    <script
+      src="https://kit.fontawesome.com/ab3b39e762.js"
+      crossorigin="anonymous">
+    </script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+  </body>
+</html>

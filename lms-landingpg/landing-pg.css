@@ -1,0 +1,236 @@
+:root {
+  --primary-color: #14213d;
+  --secondary-color: #000000;
+  --background-color: #FAEEDA;
+  --highlight-light-gray: #E5E5E5;
+  --divider-color-white: #FFFFFF;
+  --accent-color: #FCA311;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0px;
+  padding: 0px;
+}
+
+#landingpg-main-container {
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--background-color);
+  display: grid;
+  grid-template-rows: 100px 1fr;
+  overflow: hidden;
+}
+
+header {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  grid-template-rows: 1fr;
+  margin: 15px 80px 20px 80px;
+}
+
+#logo {
+  border-radius: 25px;
+  background-color: var(--divider-color-white);
+  background-image: url("/img/book-logo.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+#navbar {
+  border-radius: 25px;
+  width: 1380px;
+  background-color: var(--divider-color-white);
+  margin-left: 40px;
+  margin-right: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  padding-right: 100px;
+}
+
+main {
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+}
+
+#content {
+  width: 45vw;
+  height: 100%;
+  display: flex;
+  padding: 200px 0px 60px;
+  flex-direction: column;
+  transform: translateX(100px); /* Moves content to the right */
+}
+
+#landing-pg-img {
+  width: 60vw;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: 1fr;
+  margin-left: 80px; /* Ensures it stays in its place */
+}
+
+#content h1 {
+  font-size: 43px;
+  color: var(--primary-color);
+  font-family: "Newsreader", serif;
+}
+
+#content h3 {
+  color: #000000;
+  font-weight: lighter;
+}
+
+#landing-pg-img .books {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+}
+
+#landing-pg-img .books .b {
+  width: 100px;
+  height: 100%;
+  position: absolute;
+  animation: rotateBook 1.5s ease-out forwards;
+  animation-delay: calc(var(--initial-delay, 0s) + 0.3s); /* Adds a 1s base delay */
+}
+
+@keyframes rotateBook {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(var(--final-rotation));
+  }
+}
+
+#landing-pg-img .books .book1 {
+  background-color: var(--accent-color);
+  z-index: 99;
+  --final-rotation: 20deg;
+  --initial-delay: 0s; /* Start after 1s total */
+  top: 250px;
+  left: 10px;
+  border-radius: 5px;
+}
+
+#landing-pg-img .books .shadow1 {
+  background-color: #000000;
+  --final-rotation: 20deg;
+  --initial-delay: 0s; /* Start after 1s total */
+  top: 270px;
+  left: 21px;
+}
+
+#landing-pg-img .books .book2 {
+  background-color: var(--primary-color);
+  z-index: 99;
+  --final-rotation: 10deg;
+  --initial-delay: 0.375s; /* Start after 1.375s total */
+  top: 215px;
+  left: 10px;
+  border-radius: 5px;
+}
+
+#landing-pg-img .books .shadow2 {
+  background-color: #000000;
+  --final-rotation: 10deg;
+  --initial-delay: 0.375s; /* Start after 1.375s total */
+  top: 234px;
+  left: 23px;
+}
+
+#landing-pg-img .books .book3 {
+  background-color: #ea7324;
+  z-index: 99;
+  --final-rotation: 6deg;
+  --initial-delay: 0.75s; /* Start after 1.75s total */
+  top: 150px;
+  left: -15px;
+  border-radius: 5px;
+}
+
+#landing-pg-img .books .shadow3 {
+  background-color: #000000;
+  --final-rotation: 6deg;
+  --initial-delay: 0.75s; /* Start after 1.75s total */
+  top: 167px;
+  left: 1px;
+}
+
+#landing-pg-img .books .book4 {
+  background-color: #582c36;
+  z-index: 99;
+  --final-rotation: 3deg;
+  --initial-delay: 1.125s; /* Start after 2.125s total */
+  top: 114px;
+  left: -58px;
+  border-radius: 5px;
+}
+
+#landing-pg-img .books .shadow4 {
+  background-color: #000000;
+  --final-rotation: 3deg;
+  --initial-delay: 1.125s; /* Start after 2.125s total */
+  top: 131px;
+  left: -42px;
+}
+
+.button.outlined.primary {
+  width: 200px;
+  height: 60px;
+  background-color: transparent;
+  border: 0.5px solid #14213D;
+  color: #FCA311;
+  border-radius: 20px;
+  font-size: 18px;
+  transition: 0.5s ease;
+}
+
+.button.outlined.primary:hover {
+  background-color: #FCA311;
+  color: #14213D;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.top-navbar-links .list {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.top-navbar-links .list li a {
+  text-decoration: none;
+  color: var(--primary-color);
+  font-weight: bold;
+  font-size: 16px;
+  padding: 0px 20px;
+  transition: color 0.3s ease;
+  font-family: "Newsreader", serif;
+}
+
+.top-navbar-links .list li {
+  width: 150px;
+  height: 40px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  transition: 0.5s ease;
+}
+
+.top-navbar-links .list li:nth-child(3):hover {
+  background-color: var(--accent-color);
+  color: var(--primary-color);
+}
+
+.top-navbar-links .list li:nth-child(1):hover,
+.top-navbar-links .list li:nth-child(2):hover {
+  color: var(--accent-color) !important;
+}

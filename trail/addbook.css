@@ -1,0 +1,84 @@
+
+:root {
+	--poppins: 'Poppins', sans-serif;
+	--lato: 'Lato', sans-serif;
+
+	--primary-color: #14213D;  /* text, button text */
+	--secondary-color: #000000;   /* hover- highlight text */
+	--background-color: #FAEEDA;  /* background */
+	--highlight-light-gray: #E5E5E5;   
+	--divider-color-white: #FFFFFF;  
+	--accent-color: #FCA311;   /* button background color */
+}
+
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+#book-form{
+  padding: 10px;
+}
+
+.form-container {
+  width: 550px;
+  background: var(--divider-color-white);
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  grid-template-rows: 1fr;
+  margin-bottom: 30px;
+  /* border: 1px solid black; */
+}
+
+label {
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+}
+
+input {
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--highlight-light-gray);
+}
+
+input:focus {
+  border-color: var(--accent-color);
+}
+
+
+.rack-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+  grid-gap: 40px;
+}
+
+button {
+  background-color: var(--accent-color);
+  color: var(--primary-color);
+  border: none;
+  border-radius: 4px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: darkorange;
+}

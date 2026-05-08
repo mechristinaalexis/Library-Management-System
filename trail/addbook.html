@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Form</title>
+  <link rel="stylesheet" href="addbook.css">
+</head>
+<body>
+  <div class="form-container">
+    <form id="book-form">
+      <div class="form-group">
+        <label for="book-title">Book Title:</label>
+        <input type="text" id="book-title" name="bookTitle" placeholder="Book title" required />
+      </div>
+   
+      <div class="form-group">
+        <label for="author">Author:</label>
+        <input type="text" id="author" name="author" placeholder="Author" required />
+      </div>
+   
+      <div class="form-group">
+        <label for="genre">Genre:</label>
+        <input type="text" id="genre" name="genre" placeholder="Genre" required />
+      </div>
+   
+      <div class="form-group">
+        <label for="book-id">Book ID:</label>
+        <input type="number" id="book-id" name="bookId" placeholder="Book ID" required />
+      </div>
+   
+ 
+      <div class="form-group rack-group">
+        <input type="number" id="rack-number1" name="rackNumber1" placeholder="Rack number" />
+        <input type="date" id="yearOfPub" name="yearOfPur" placeholder="Year of publication" />
+      </div>
+      <br>
+      <button type="submit" class="add-book-btn">Add book</button>
+    </form>
+  </div>
+  <script src="addbook.js"></script>
+</body>
+</html>
